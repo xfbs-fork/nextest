@@ -113,9 +113,11 @@ Profiles are configured under `[profile.<name>]`. The default profile is called 
 
 - **Type**: Integer or string
 - **Description**: Number of threads to run tests with.
-- **Valid values**: Positive integer, negative integer (relative to CPU count), or `"num-cpus"`
+- **Valid values**: Positive integer, negative integer (relative to CPU count), `"num-cpus"`, or an expression (see below)
 - **Default**: `"num-cpus"`
-- **Example**: `test-threads = 4` or `test-threads = "num-cpus"`
+- **Example**: `test-threads = 4`, `test-threads = "num-cpus"`, or `test-threads = "2 * num-cpus"`
+
+Expressions can use non-negative integers, `num-cpus`, the operators `+`, `-`, `*`, and `/`, parentheses, and the functions `min(a, b, ...)` and `max(a, b, ...)`. Division rounds down, and the divisor must be a positive integer. If an expression evaluates to less than 1, 1 is used instead.
 
 #### `profile.<name>.threads-required`
 
@@ -480,7 +482,7 @@ For detailed information, see [_Test groups for mutual exclusion_](test-groups.m
 
 - **Type**: Integer or string
 - **Description**: Maximum number of threads this test group may use concurrently.
-- **Valid values**: Positive integer or `"num-cpus"`
+- **Valid values**: Same as [`profile.<name>.test-threads`](#profilenametest-threads)
 
 ## Script configuration
 

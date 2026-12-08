@@ -122,7 +122,8 @@ fail-fast = { max-fail = 5, terminate = "immediate" }  # Stop after 5 failures, 
 
   * `num-cpus` to run as many tests as the amount of [available parallelism] (typically the number of CPU hyperthreads). This is the default.
   * a positive integer (e.g. `8`) to run that many tests simultaneously.
-  * a negative integer (e.g. `-2`) to run available parallelism minus that many tests simultaneously. For example, on a machine with 8 CPU hyperthreads, `-2` would run 6 tests simultaneously.
+  * a negative integer (e.g. `-2`) to run available parallelism minus that many tests simultaneously. For example, on a machine with 8 CPU hyperthreads, `-2` would run 6 tests simultaneously. The result is clamped to at least 1.
+  * an arithmetic expression over integers and `num-cpus`, such as `"2 * num-cpus"`, `"num-cpus / 2"`, `"min(4, num-cpus)"`, or `"max(num-cpus, 8)"`. Expressions can use `+`, `-`, `*`, `/` (rounding down, with a positive integer divisor), parentheses, `min(...)`, and `max(...)`. If an expression evaluates to less than 1, 1 is used instead.
 
   Tests can be marked as taking up more than one available thread. For more, see [*Heavy tests and `threads-required`*](configuration/threads-required.md).
 

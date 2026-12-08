@@ -138,10 +138,16 @@ Profiles are configured under [36m[profile.<name>][0m. The default profile is 
 
 - [1mType[0m: Integer or string
 - [1mDescription[0m: Number of threads to run tests with.
-- [1mValid values[0m: Positive integer, negative integer (relative to CPU count), or
-  [36m"num-cpus"[0m
+- [1mValid values[0m: Positive integer, negative integer (relative to CPU count),
+  [36m"num-cpus"[0m, or an expression (see below)
 - [1mDefault[0m: [36m"num-cpus"[0m
-- [1mExample[0m: [36mtest-threads = 4[0m or [36mtest-threads = "num-cpus"[0m
+- [1mExample[0m: [36mtest-threads = 4[0m, [36mtest-threads = "num-cpus"[0m, or
+  [36mtest-threads = "2 * num-cpus"[0m
+
+Expressions can use non-negative integers, [36mnum-cpus[0m, the operators [36m+[0m, [36m-[0m, [36m*[0m, and
+[36m/[0m, parentheses, and the functions [36mmin(a, b, ...)[0m and [36mmax(a, b, ...)[0m. Division
+rounds down, and the divisor must be a positive integer. If an expression
+evaluates to less than 1, 1 is used instead.
 
 [1;4m[36mprofile.<name>.threads-required[0m
 
@@ -515,7 +521,7 @@ For detailed information, see [34;4m[3m]8;;https://nexte.st/docs/configuratio
 
 - [1mType[0m: Integer or string
 - [1mDescription[0m: Maximum number of threads this test group may use concurrently.
-- [1mValid values[0m: Positive integer or [36m"num-cpus"[0m
+- [1mValid values[0m: Same as [36mprofile.<name>.test-threads[0m
 
 [1;4mScript configuration[0m
 

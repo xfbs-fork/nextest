@@ -16,6 +16,7 @@ mod retry_policy;
 pub(super) mod slow_timeout;
 mod test_group;
 mod test_threads;
+mod test_threads_expr;
 mod threads_required;
 
 pub use archive::*;
@@ -31,4 +32,5 @@ pub use retry_policy::*;
 pub use slow_timeout::*;
 pub use test_group::*;
 pub use test_threads::*;
+pub use test_threads_expr::TestThreadsExpr;
 pub use threads_required::*;

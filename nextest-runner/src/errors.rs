@@ -1118,21 +1118,36 @@ pub enum TracerCommandParseError {
 }
 
 /// Error returned while parsing a [`TestThreads`](crate::config::elements::TestThreads) value.
-#[derive(Clone, Debug, Error)]
-#[error(
-    "unrecognized value for test-threads: {input}\n(hint: expected either an integer or \"num-cpus\")"
-)]
-pub struct TestThreadsParseError {
-    /// The input that failed to parse.
-    pub input: String,
-}
+#[derive(Clone, Debug, Eq, Error, PartialEq)]
+#[non_exhaustive]
+pub enum TestThreadsParseError {
+    /// The value was 0.
+    #[error("test-threads must not be 0")]
+    Zero,
 
-impl TestThreadsParseError {
-    pub(crate) fn new(input: impl Into<String>) -> Self {
-        Self {
-            input: input.into(),
-        }
-    }
+    /// The expression could not be parsed.
+    #[error("invalid test-threads expression at column {column}: {message}")]
+    Syntax {
+        /// The 1-based column at which the error occurred.
+        column: usize,
+
+        /// A description of the error.
+        message: String,
+    },
+
+    /// A divisor was not a positive integer literal.
+    #[error("test-threads divisor `{divisor}` must be a positive integer literal")]
+    InvalidDivisor {
+        /// The divisor, formatted as an expression.
+        divisor: String,
+    },
+
+    /// Evaluating the expression overflowed.
+    #[error("test-threads expression `{expr}` overflowed while being evaluated")]
+    Overflow {
+        /// The expression that overflowed.
+        expr: String,
+    },
 }
 
 /// An error that occurs while parsing a

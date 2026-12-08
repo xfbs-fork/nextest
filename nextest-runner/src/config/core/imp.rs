@@ -1141,7 +1141,7 @@ impl<'cfg> EvaluatableProfile<'cfg> {
 
     /// Returns the number of threads to run against for this profile.
     pub fn test_threads(&self) -> TestThreads {
-        profile_field!(self.test_threads)
+        profile_field_from_ref!(self.test_threads.as_ref()).clone()
     }
 
     /// Returns the number of threads required for each test.
@@ -1783,8 +1783,8 @@ pub(in crate::config) struct CustomProfileImpl {
 
 impl CustomProfileImpl {
     #[cfg(test)]
-    pub(in crate::config) fn test_threads(&self) -> Option<TestThreads> {
-        self.test_threads
+    pub(in crate::config) fn test_threads(&self) -> Option<&TestThreads> {
+        self.test_threads.as_ref()
     }
 
     pub(in crate::config) fn default_filter(&self) -> Option<&str> {

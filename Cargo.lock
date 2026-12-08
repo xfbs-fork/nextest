@@ -2707,6 +2707,7 @@ dependencies = [
  "webpki-roots",
  "win32job",
  "windows-sys 0.61.2",
+ "winnow",
  "xxhash-rust",
  "zstd",
 ]

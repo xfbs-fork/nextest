@@ -140,8 +140,8 @@ pub struct TestRunnerOpts {
     #[arg(long, name = "no-run")]
     pub(crate) no_run: bool,
 
-    /// Number of tests to run simultaneously [possible values: integer or "num-cpus"]
-    /// [default: from profile].
+    /// Number of tests to run simultaneously [possible values: integer, "num-cpus", or an
+    /// expression such as "2 * num-cpus"] [default: from profile].
     #[arg(
         long,
         short = 'j',
@@ -267,8 +267,8 @@ impl TestRunnerOpts {
             debug!("set max fail via from_fail_fast(true)");
         }
 
-        if let Some(test_threads) = self.test_threads {
-            builder.set_test_threads(test_threads);
+        if let Some(test_threads) = &self.test_threads {
+            builder.set_test_threads(test_threads.clone());
         }
 
         if let Some(condition) = self.stress.condition.as_ref() {

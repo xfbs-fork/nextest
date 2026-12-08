@@ -1380,10 +1380,8 @@
           }
         },
         {
-          "type": "string",
-          "enum": [
-            "num-cpus"
-          ]
+          "description": "\"num-cpus\", or an arithmetic expression over integers and num-cpus using +, -, *, /, parentheses, min(...), and max(...), such as \"2 * num-cpus\"",
+          "type": "string"
         }
       ]
     },
