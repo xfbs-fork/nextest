@@ -142,6 +142,15 @@ mod tests {
     #[test_case(
         indoc! {r#"
             [profile.custom]
+            test-threads = -1000000
+        "#},
+        Some(1)
+
+        ; "negative clamped to 1"
+    )]
+    #[test_case(
+        indoc! {r#"
+            [profile.custom]
             test-threads = 2
         "#},
         Some(2)
@@ -166,7 +175,7 @@ mod tests {
 
         ; "num-cpus"
     )]
-    fn parse_test_threads(config_contents: &str, n_threads: Option<usize>) {
+    fn parse_test_threads_config(config_contents: &str, n_threads: Option<usize>) {
         let workspace_dir = tempdir().unwrap();
 
         let graph = temp_workspace(&workspace_dir, config_contents);
@@ -195,5 +204,36 @@ mod tests {
                 n,
             ),
         }
+    }
+
+    #[test]
+    fn parse_test_threads_str() {
+        let num_cpus = get_num_cpus();
+        let valid = [
+            ("1", 1),
+            ("4", 4),
+            ("num-cpus", num_cpus),
+            ("-1", num_cpus.saturating_sub(1).max(1)),
+            ("-1000000", 1),
+        ];
+        for (input, expected) in valid {
+            let threads: TestThreads = input
+                .parse()
+                .unwrap_or_else(|err| panic!("{input:?} should parse: {err}"));
+            assert_eq!(threads.compute(), expected, "input: {input:?}");
+        }
+
+        let invalid = ["0", "-0", "", "foo", "num_cpus", "1.5"];
+        for input in invalid {
+            input
+                .parse::<TestThreads>()
+                .expect_err(&format!("{input:?} should fail to parse"));
+        }
+    }
+
+    #[test]
+    fn display_test_threads() {
+        assert_eq!(TestThreads::Count(4).to_string(), "4");
+        assert_eq!(TestThreads::NumCpus.to_string(), "num-cpus");
     }
 }
